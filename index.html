@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/public-sans-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/big-shoulders-800-latin.woff2" crossorigin>
 <link rel="preload" as="image" href="images/crest.webp">
-<noscript><style>#v-jake{display:block!important}#v-home .choice,.back{display:none!important}</style></noscript>
+<style>html:not(.js) .choice,html:not(.js) .back{display:none}</style>
 <style>
 @font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:optional;src:url(fonts/public-sans-latin.woff2) format("woff2")}
 @font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:optional;src:url(fonts/big-shoulders-800-latin.woff2) format("woff2")}
@@ -91,6 +91,7 @@ section.block{margin-bottom:28px}
 .speaker{display:flex;align-items:center;gap:16px;padding:6px 2px 4px}
 .speaker img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 5px var(--bg),0 0 0 6px color-mix(in srgb,var(--gold) 40%,transparent);flex:none}
 .speaker .sn{font-family:var(--display);font-weight:800;font-size:30px;text-transform:uppercase;line-height:1}
+.speaker .eyebrow,.profile .eyebrow{color:var(--muted)}
 
 .wm{position:fixed;inset:0;z-index:0;pointer-events:none;background:url("images/crest-lg.webp") center 55% / min(80vw,520px) auto no-repeat;opacity:.08}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wm{opacity:.14}}
@@ -107,7 +108,7 @@ section.block{margin-bottom:28px}
     <div class="herotext">
     <div class="eyebrow">Alpha Kappa Psi · Phi Upsilon · University of Tampa</div>
     <h1 id="site-title" tabindex="-1">Inside the <em>deal</em> with Jake Zwiebel</h1>
-    <div class="meta"><span>Mon, Oct 26</span><span>7:30 PM</span><span>Reeves Theater, Vaughn Center</span></div>
+    <div class="meta"><span>Held Oct 26, 2026</span><span>7:30 PM</span><span>Reeves Theater, Vaughn Center</span></div>
     </div>
   </div>
 </header>
@@ -123,7 +124,7 @@ section.block{margin-bottom:28px}
   </section>
 
   <!-- JAKE -->
-  <section id="v-jake" hidden>
+  <section id="v-jake">
     <a class="back" href="#home">← Back</a>
 
     <div class="profile">
@@ -177,7 +178,7 @@ section.block{margin-bottom:28px}
     <section class="apply" aria-labelledby="applyH">
       <div class="eyebrow">Next step</div>
       <h2 id="applyH">Apply to Raymond James</h2>
-      <p>Headquartered across the bridge in St. Petersburg. Mention you heard Jake speak at AKPsi when you reach out.</p>
+      <p>Headquartered across the bridge in St. Petersburg. If you attended the panel, mention hearing Jake speak at AKPsi when you reach out.</p>
       <a class="btn gold" href="https://www.raymondjames.com/careers" target="_blank" rel="noopener">Search all Raymond James jobs ↗</a>
       <a class="btn ghost" href="https://www.raymondjames.com/careers/early-career-experience/investment-banking-summer-analyst-and-career-development-programs" target="_blank" rel="noopener">IB Summer Analyst programs ↗</a>
       <a class="btn ghost" href="https://www.raymondjames.com/careers/internships-and-student-programs" target="_blank" rel="noopener">Internships &amp; student programs ↗</a>
@@ -188,6 +189,7 @@ section.block{margin-bottom:28px}
 </main>
 
 <script>
+document.documentElement.classList.add("js");
 function show(switched){
   const jake = location.hash === "#jake";
   document.getElementById("v-home").hidden = jake;
